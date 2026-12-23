@@ -14,8 +14,12 @@
     btn.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
     btn.addEventListener('click', function () {
       var toDark = root.getAttribute('data-theme') !== 'dark';
-      root.setAttribute('data-theme', toDark ? 'dark' : 'light');
-      btn.setAttribute('aria-pressed', String(toDark));
+      function flip() {
+        root.setAttribute('data-theme', toDark ? 'dark' : 'light');
+        btn.setAttribute('aria-pressed', String(toDark));
+      }
+      // One fades into the other, where the browser can and the visitor has not asked for less motion.
+      if (document.startViewTransition && root.classList.contains('js')) document.startViewTransition(flip); else flip();
       try { localStorage.setItem('theme', toDark ? 'dark' : 'light'); } catch (e) {}
     });
   });

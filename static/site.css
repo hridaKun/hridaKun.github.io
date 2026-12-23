@@ -239,7 +239,7 @@ textarea.pf-input--tall { min-height: 320px; font: 400 14px/22px var(--font-mono
 .pf-link, .pf-root a.pf-link { font-size: 15px; }
 .pf-tag { padding: 4px 10px; }
 
-.pf-intro { padding-block: var(--space-16) var(--space-24); }
+.pf-intro { padding-block: var(--space-12) var(--space-8); }
 .pf-intro__eyebrow { margin-bottom: var(--space-6); font-size: 13px; }
 .pf-intro__title { max-width: 14em; }
 .pf-intro__lead { max-width: 38em; margin-top: var(--space-8); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.6; }
@@ -263,8 +263,7 @@ textarea.pf-input--tall { min-height: 320px; font: 400 14px/22px var(--font-mono
 .pf-resume__body strong { font-size: 18px; line-height: 28px; }
 
 @media (min-width: 960px) {
-  /* The introduction fills the first screen. */
-  .pf-intro { display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-12) var(--space-24); }
+  .pf-intro { display: flex; flex-direction: column; justify-content: center; padding-block: var(--space-16) var(--space-8); }
 
   /* Sections: label in a left column, rows on the right. */
   .pf-section { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--space-16); align-items: start; padding-block: var(--space-24); border-top: 1px solid var(--line); }
@@ -315,7 +314,7 @@ textarea.pf-input--tall { min-height: 320px; font: 400 14px/22px var(--font-mono
 .pf-nav { position: sticky; top: 0; z-index: 20; margin-inline: calc(-1 * var(--gutter)); padding: var(--space-4) var(--gutter); background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 
 /* ---------- Timeline ---------- */
-.pf-timeline { padding-block: var(--space-16) var(--space-24); }
+.pf-timeline { padding-block: var(--space-8) var(--space-24); }
 .pf-headline { max-width: 16em; margin: 0 0 var(--space-16); font-size: clamp(32px, 4.6vw, 64px); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; }
 .pf-tl { position: relative; max-width: 1080px; --tl-years: 148px; --tl-rail: 28px; --tl-gap: var(--space-6); --tl-logo: 104px; }
 .pf-tl__list { margin: 0; padding: 0; list-style: none; }
@@ -352,14 +351,13 @@ textarea.pf-input--tall { min-height: 320px; font: 400 14px/22px var(--font-mono
 
 .pf-intro { position: relative; }
 .pf-intro__inner { transform-origin: 0 50%; transform: translate3d(0, calc(var(--hp, 0) * -48px), 0) scale(calc(1 - var(--hp, 0) * 0.06)); opacity: calc(1 - var(--hp, 0) * 1.1); }
-.pf-scrollcue { display: none; }
 
-.js .pf-reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms); }
+.js .pf-reveal { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms); }
 .js .pf-reveal.is-in { opacity: 1; transform: none; }
 
 .js .pf-tl__track::after { content: ""; position: absolute; left: 50%; top: calc(var(--p, 1) * 100%); width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 6px var(--accent-soft), 0 0 28px 8px var(--accent); }
 .js .pf-tl__dot { transition: background-color 0.4s, border-color 0.4s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.js .pf-tl__years, .js .pf-tl__logo, .js .pf-tl__body { opacity: 0; transform: translate3d(0, 36px, 0); transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s; }
+.js .pf-tl__years, .js .pf-tl__logo, .js .pf-tl__body { opacity: 0; transform: translate3d(0, 36px, 0); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s; }
 .js .pf-tl__logo { transform: translate3d(0, 36px, 0) scale(0.82); transition-delay: 0.08s; }
 .js .pf-tl__body { transition-delay: 0.16s; }
 .js .pf-tl__item.is-in .pf-tl__years, .js .pf-tl__item.is-in .pf-tl__logo, .js .pf-tl__item.is-in .pf-tl__body { opacity: 1; transform: none; }
@@ -368,7 +366,6 @@ textarea.pf-input--tall { min-height: 320px; font: 400 14px/22px var(--font-mono
 
 @keyframes pf-pulse { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 20px rgba(0, 0, 0, 0); } }
 @keyframes pf-rise { from { opacity: 0; transform: translate3d(0, 36px, 0); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
-@keyframes pf-cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(350%); } }
 
 @media (prefers-reduced-motion: no-preference) {
   .pf-public .pf-intro__inner > * { animation: pf-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
@@ -379,17 +376,11 @@ textarea.pf-input--tall { min-height: 320px; font: 400 14px/22px var(--font-mono
 }
 
 @media (min-width: 960px) {
-  .pf-intro { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
   .pf-section > .pf-section-head, .pf-section > .pf-page__title { top: 104px; }
-  .pf-scrollcue { display: block; position: absolute; left: 0; bottom: var(--space-8); width: 2px; height: 56px; overflow: hidden; background: var(--line); border-radius: 2px; }
-  .pf-scrollcue::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 40%; background: var(--accent); border-radius: 2px; }
-}
-@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
-  .pf-scrollcue::after { animation: pf-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 }
 
 @media print {
-  .pf-public::before, .pf-scrollcue { display: none; }
+  .pf-public::before { display: none; }
   .pf-reveal, .pf-tl__years, .pf-tl__logo, .pf-tl__body { opacity: 1 !important; transform: none !important; }
 }
 
@@ -590,10 +581,17 @@ a.pf-certcard__link:hover .pf-certcard__thumb img { transform: scale(1.04); }
   .pf-intro--portrait { display: flex; flex-direction: column; }
 }
 
-/* ---------- Nav: clear over the page at the top, a full-width frosted bar once scrolled ---------- */
-.pf-public .pf-nav { box-shadow: 0 0 0 100vmax transparent; clip-path: inset(0 -100vmax); transition: background-color 0.3s, box-shadow 0.3s; }
-.js .pf-public .pf-nav { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.js.is-scrolled .pf-public .pf-nav { background: var(--nav-bg); box-shadow: 0 0 0 100vmax var(--nav-bg), 0 1px 0 100vmax var(--line); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+/* ---------- Nav: clear over the page at the top, frosted glass with a soft shadow once scrolled ----------
+   The glass is a layer behind the bar, as wide as the window. motion.js raises --lift from 0 to 1 over the
+   first 80px of scrolling. The shadow is a layer of its own, because the blur would smear it. */
+.pf-public .pf-nav { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pf-public .pf-nav::before, .pf-public .pf-nav::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h, 73px); z-index: -1; pointer-events: none; }
+.pf-public .pf-nav::before { background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.pf-public .pf-nav::after { box-shadow: 0 1px 0 var(--line), 0 12px 32px -16px rgba(0, 0, 0, 0.35); }
+.js .pf-public .pf-nav::before, .js .pf-public .pf-nav::after { opacity: var(--lift, 0); }
+.pf-nav nav { position: relative; }
+.pf-nav__mark { position: absolute; left: 0; top: 0; width: 1px; height: 2px; background: var(--accent); transform-origin: 0 0; opacity: 0; pointer-events: none; } /* pages.js slides it under the current tab */
+.has-mark .pf-nav__links a[aria-current="page"] { border-bottom-color: transparent; }
 
 /* ---------- Resume PDF card (resume page header) ---------- */
 
@@ -615,3 +613,43 @@ a.pf-certcard__link:hover .pf-certcard__thumb img { transform: scale(1.04); }
 .pf-publish__steps li + li { margin-top: var(--space-2); }
 .pf-publish__log { margin: var(--space-8) 0 0; padding: var(--space-4); white-space: pre-wrap; font: 400 13px/20px var(--font-code); color: var(--ink-muted); background: var(--surface-sunken); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .pf-publish__log[hidden] { display: none; }
+
+/* ---------- Moving background: stars or synapses, drawn by background.js ---------- */
+.pf-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+@media print { .pf-backdrop { display: none; } }
+
+/* ---------- Project cards ---------- */
+.pf-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--space-6); }
+.pf-projects.is-packed { grid-auto-rows: 1px; grid-auto-flow: dense; row-gap: 0; align-items: start; } /* see pages.js */
+.pf-projects .pf-project { position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--space-8); background: color-mix(in srgb, var(--card-bg) 88%, transparent); border: 1px solid var(--card-border); border-radius: 20px; box-shadow: var(--card-shadow); }
+.pf-projects .pf-project__title { font-size: 22px; line-height: 28px; text-wrap: balance; }
+.pf-projects .pf-project__foot { margin-top: auto; padding-top: var(--space-6); }
+/* The whole card opens the project's first link. Its other links stay on top. */
+.pf-projects .pf-project__title a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.pf-projects .pf-project__title a:focus-visible { outline: 0; }
+.pf-projects .pf-project__title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pf-projects .pf-project__links a, .pf-projects .pf-project__points a { position: relative; z-index: 1; }
+.pf-projects .pf-project:has(.pf-project__title a):hover { border-color: var(--line-strong); }
+.js .pf-projects .pf-project { transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms), border-color 0.2s; }
+@media (min-width: 960px) {
+  .pf-section.pf-page--projects { display: block; }
+  .pf-page--projects > .pf-page__title { position: static; margin-bottom: var(--space-12); }
+}
+@media (max-width: 559px) {
+  .pf-projects { gap: var(--space-4); }
+  .pf-projects .pf-project { padding: var(--space-6) 20px; }
+}
+
+/* ---------- Smooth touch: pages, light and dark, buttons ---------- */
+.js main.is-arriving, .js main.is-arriving + .pf-footer { animation: pf-arrive 0.25s cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes pf-arrive { from { opacity: 0; } }
+/* Coming back to the home page, the introduction settles quickly instead of playing in full again. */
+.js .pf-public main.is-arriving .pf-intro__inner > *, .js .pf-public main.is-arriving .pf-portrait { animation-duration: 0.5s; animation-delay: 0s; }
+main:focus { outline: none; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
+::view-transition { pointer-events: none; }
+.pf-public .pf-button { border-radius: 12px; }
+.js .pf-button { transition: background-color 0.2s, border-color 0.2s, transform 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
+.js .pf-button:active, .js .pf-toggle:active { transform: scale(0.97); }
+.js .pf-toggle { transition: background-color 0.2s, transform 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
+.js .pf-nav__links a, .js .pf-link, .js .pf-project__title a { transition: color 0.2s, text-decoration-color 0.2s; }

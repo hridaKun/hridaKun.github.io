@@ -6,29 +6,35 @@
   if (!root.classList.contains('js')) return;
 
   // 1. Fade-and-rise for anything marked .pf-reveal as it enters the window.
-  var reveals = document.querySelectorAll('.pf-reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
+  var io;
+  function reveal() {
+    if (io) io.disconnect();
+    var reveals = document.querySelectorAll('.pf-reveal');
+    if (!('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e, i) {
         if (!e.isIntersecting) return;
-        e.target.style.setProperty('--delay', Math.min(i, 6) * 70 + 'ms');
+        e.target.style.setProperty('--delay', Math.min(i, 6) * 45 + 'ms');
         e.target.classList.add('is-in');
         io.unobserve(e.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
     reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
   // 2. Scroll-linked motion: the introduction recedes, the timeline line draws itself,
   //    and each entry lights up as the line reaches its dot.
-  var intro = document.querySelector('.pf-intro');
-  var introInner = document.querySelector('.pf-intro__inner');
-  var timeline = document.querySelector('.pf-tl');
-  var items = timeline ? Array.prototype.slice.call(timeline.querySelectorAll('.pf-tl__item')) : [];
-  var dots = items.map(function (it) { return it.querySelector('.pf-tl__dot'); });
-  var ticking = false;
+  var intro, introInner, timeline, items, dots, ticking = false;
+  function find() {
+    intro = document.querySelector('.pf-intro');
+    introInner = document.querySelector('.pf-intro__inner');
+    timeline = document.querySelector('.pf-tl');
+    items = timeline ? Array.prototype.slice.call(timeline.querySelectorAll('.pf-tl__item')) : [];
+    dots = items.map(function (it) { return it.querySelector('.pf-tl__dot'); });
+  }
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
@@ -37,7 +43,7 @@
     var vh = window.innerHeight;
     var y = window.scrollY || window.pageYOffset;
     root.style.setProperty('--sy', String(Math.round(y)));
-    root.classList.toggle('is-scrolled', y > 8);
+    root.style.setProperty('--lift', clamp(y / 80).toFixed(3)); // the bar turns to glass over the first bit of scrolling
 
     if (intro && introInner && timeline) {
       intro.style.setProperty('--hp', clamp(y / (intro.offsetHeight * 0.8)).toFixed(3));
@@ -53,7 +59,7 @@
       for (var i = 0; i < items.length; i++) {
         var d = dots[i].getBoundingClientRect();
         var reached = d.top + d.height / 2 <= head + 1;
-        if (reached) items[i].classList.add('is-in');
+        if (reached || d.top < vh - 40) items[i].classList.add('is-in'); // shown once on screen, lit once the line gets there
         items[i].classList.toggle('is-active', reached);
       }
     }
@@ -65,5 +71,7 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  update();
+  function start() { reveal(); find(); update(); }
+  document.addEventListener('pagechange', start); // sent by pages.js when the content is swapped
+  start();
 })();

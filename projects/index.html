@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-light="silicon" data-dark="ocean">
+<html lang="en" data-light="silicon" data-dark="ocean" data-background="synapses">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../static/site.css">
 <link rel="stylesheet" href="../static/palettes.css">
-<script src="../static/motion.js" defer></script>
+<script src="../static/motion.js" defer></script><script src="../static/pages.js" defer></script><script src="../static/background.js" defer></script>
 </head>
 <body class="pf-root pf-public">
 <div class="pf-container">
@@ -27,7 +27,7 @@
 </div>
 </header>
 <main>
-<section class="pf-section pf-page"><h1 class="pf-page__title">Projects</h1><article class="pf-project pf-reveal">
+<section class="pf-section pf-page pf-page--projects"><h1 class="pf-page__title">Projects</h1><div class="pf-projects"><article class="pf-project pf-reveal">
 <div class="pf-project__head"><h3 class="pf-project__title"><a href="https://github.com/agnibha11/CORDIC_Audio_Signal_Processing_FPGA" rel="noopener noreferrer">CORDIC Audio FM on FPGA (ZedBoard, Verilog)</a></h3><span class="pf-project__year">2026</span></div>
 <ul class="pf-project__points"><li>A real-time FM, PM and AM radio link on a Zynq-7000. Microphone audio is modulated onto a carrier, sent through a noisy channel, demodulated, and played back, with a VGA scope showing the input and output side by side.</li><li>I designed the DSP core around one iterative CORDIC engine. It is reused three times per sample: twice to generate the test tone and the carrier, and once to recover phase and envelope at the receiver.</li><li>The channel adds Gaussian noise at a selectable carrier-to-noise ratio. Matched low-pass filters on both paths let the original and recovered audio be compared sample by sample.</li><li>Every multiply fits in a single DSP48E1, and each sample takes a small fraction of the 50 kS/s period.</li></ul><div class="pf-project__foot"><ul class="pf-tags"><li class="pf-tag">FPGA</li><li class="pf-tag">RTL Design</li><li class="pf-tag">Zynq 7000</li><li class="pf-tag">Verilog-2001</li><li class="pf-tag">Signal Processing</li></ul><div class="pf-project__links"><a class="pf-link" href="https://github.com/agnibha11/CORDIC_Audio_Signal_Processing_FPGA" rel="noopener noreferrer">Github</a></div></div>
 </article><article class="pf-project pf-reveal">
@@ -45,7 +45,7 @@
 </article><article class="pf-project pf-reveal">
 <div class="pf-project__head"><h3 class="pf-project__title"><a href="https://github.com/hridaKun/RTL-Protocol-engines/tree/main/UART" rel="noopener noreferrer">Parameterizable UART Transmitter &amp; Receiver</a></h3><span class="pf-project__year">2026</span></div>
 <ul class="pf-project__points"><li>Designed and implemented parameterizable UART Transmitter and Receiver modules in Verilog.</li><li>Developed FSM-based serial communication logic with configurable parity and stop-bit support.</li><li>Verified UART functionality using simulation testbenches across multiple transmission scenarios</li></ul><div class="pf-project__foot"><ul class="pf-tags"><li class="pf-tag">RTL Design</li><li class="pf-tag">Verilog</li><li class="pf-tag">SystemVerilog</li><li class="pf-tag">Vivado</li></ul><div class="pf-project__links"><a class="pf-link" href="https://github.com/hridaKun/RTL-Protocol-engines/tree/main/UART" rel="noopener noreferrer">Github</a></div></div>
-</article></section>
+</article></div></section>
 </main>
 <footer class="pf-footer">
 <span>© 2026 Hridayesh</span>
